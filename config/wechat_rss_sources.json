@@ -1,0 +1,34 @@
+{
+  "wechat_rss_sources": [
+    {
+      "name": "机器之心",
+      "description": "专注AI和机器学习的公众号",
+      "rss_url": "http://101.42.187.241:8001/feed/MP_WXS_3073282833.rss",
+      "enabled": true,
+      "category": "AI技术",
+      "update_frequency": "daily"
+    },
+    {
+      "name": "AI前线",
+      "description": "AI行业前沿资讯",
+      "rss_url": "http://101.42.187.241:8001/feed/MP_WXS_3554086560.rss",
+      "enabled": true,
+      "category": "行业资讯",
+      "update_frequency": "daily"
+    },
+    {
+      "name": "AI科技评论",
+      "description": "AI和科技新闻",
+      "rss_url": "http://101.42.187.241:8001/feed/MP_WXS_3098132220.rss",
+      "enabled": true,
+      "category": "科技新闻",
+      "update_frequency": "daily"
+    }
+  ],
+  "configuration": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "request_timeout": 30,
+    "retry_attempts": 3,
+    "encoding": "utf-8"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "general_rss_sources": [
+    {
+      "name": "OpenAI Blog",
+      "description": "OpenAI官方博客，ChatGPT和GPT系列模型最新动态",
+      "rss_url": "https://openai.com/blog/rss.xml",
+      "enabled": true,
+      "category": "AI公司动态",
+      "update_frequency": "weekly"
+    },
+    {
+      "name": "Google AI Blog",
+      "description": "Google AI官方博客，Gemini、Bard等模型更新",
+      "rss_url": "https://ai.googleblog.com/feeds/posts/default",
+      "enabled": false,
+      "category": "AI公司动态",
+      "update_frequency": "weekly",
+      "note": "RSS源不可访问，返回404错误"
+    },
+    {
+      "name": "Anthropic News",
+      "description": "Anthropic官方新闻，Claude模型相关动态",
+      "rss_url": "https://www.anthropic.com/news/rss",
+      "enabled": false,
+      "category": "AI公司动态",
+      "update_frequency": "monthly",
+      "note": "RSS源不可访问，返回404错误"
+    },
+    {
+      "name": "Microsoft AI Blog",
+      "description": "微软AI博客，Azure OpenAI、Copilot相关",
+      "rss_url": "https://blogs.microsoft.com/ai/feed/",
+      "enabled": false,
+      "category": "AI公司动态",
+      "update_frequency": "weekly",
+      "note": "RSS源不可访问，返回403错误"
+    },
+    {
+      "name": "Meta AI Blog",
+      "description": "Meta AI研究博客，Llama系列模型动态",
+      "rss_url": "https://ai.meta.com/blog/rss/",
+      "enabled": false,
+      "category": "AI公司动态",
+      "update_frequency": "weekly",
+      "note": "RSS源不可访问，返回400错误"
+    }
+  ],
+  "tech_news_sources": [
+    {
+      "name": "TechCrunch AI",
+      "description": "TechCrunch AI相关新闻",
+      "rss_url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "enabled": true,
+      "category": "科技新闻",
+      "update_frequency": "daily"
+    },
+    {
+      "name": "The Verge AI",
+      "description": "The Verge AI科技新闻",
+      "rss_url": "https://www.theverge.com/ai-artificial-intelligence/rss/index.xml",
+      "enabled": false,
+      "category": "科技新闻",
+      "update_frequency": "daily",
+      "note": "RSS源不可访问，返回404错误"
+    },
+    {
+      "name": "Ars Technica AI",
+      "description": "Ars Technica人工智能报道",
+      "rss_url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+      "enabled": true,
+      "category": "科技新闻",
+      "update_frequency": "daily"
+    },
+    {
+      "name": "VentureBeat AI",
+      "description": "VentureBeat AI行业报道",
+      "rss_url": "https://venturebeat.com/ai/feed/",
+      "enabled": false,
+      "category": "科技新闻",
+      "update_frequency": "daily",
+      "note": "RSS源不可访问，返回404错误"
+    },
+    {
+      "name": "MIT Technology Review AI",
+      "description": "MIT科技评论AI专栏",
+      "rss_url": "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
+      "enabled": true,
+      "category": "科技新闻",
+      "update_frequency": "weekly"
+    }
+
+  ],
+  "chinese_ai_sources": [
+    {
+      "name": "百度AI",
+      "description": "百度AI开放平台动态",
+      "rss_url": "https://ai.baidu.com/forum/feed",
+      "enabled": false,
+      "category": "国内AI",
+      "update_frequency": "weekly",
+      "note": "需要验证RSS URL有效性"
+    },
+    {
+      "name": "腾讯AI Lab",
+      "description": "腾讯AI实验室研究动态",
+      "rss_url": "https://ai.tencent.com/ailab/feed/",
+      "enabled": false,
+      "category": "国内AI",
+      "update_frequency": "monthly",
+      "note": "需要验证RSS URL有效性"
+    },
+    {
+      "name": "阿里达摩院",
+      "description": "阿里达摩院AI研究",
+      "rss_url": "https://damo.alibaba.com/feed/",
+      "enabled": false,
+      "category": "国内AI",
+      "update_frequency": "monthly",
+      "note": "需要验证RSS URL有效性"
+    },
+    {
+      "name": "智源研究院",
+      "description": "北京智源人工智能研究院",
+      "rss_url": "https://www.baai.ac.cn/feed/",
+      "enabled": false,
+      "category": "国内AI",
+      "update_frequency": "monthly",
+      "note": "需要验证RSS URL有效性"
+    }
+  ],
+  "industry_analysis": [
+    {
+      "name": "AI Business",
+      "description": "AI商业应用和行业分析",
+      "rss_url": "https://aibusiness.com/rss.xml",
+      "enabled": true,
+      "category": "行业分析",
+      "update_frequency": "weekly"
+    },
+    {
+      "name": "AI News",
+      "description": "人工智能新闻聚合",
+      "rss_url": "https://www.artificialintelligence-news.com/feed/",
+      "enabled": false,
+      "category": "行业分析",
+      "update_frequency": "daily",
+      "note": "RSS源不可访问，代理连接错误"
+    },
+    {
+      "name": "The Gradient",
+      "description": "AI研究和政策分析",
+      "rss_url": "https://thegradient.pub/rss/",
+      "enabled": true,
+      "category": "行业分析",
+      "update_frequency": "weekly"
+    }
+  ],
+  "configuration": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+    "request_timeout": 30,
+    "retry_attempts": 3,
+    "encoding": "utf-8",
+    "rate_limit_delay": 2,
+    "max_concurrent_requests": 5
+  }
+}

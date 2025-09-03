@@ -1,0 +1,8 @@
+1.创建项目结构
+data 用于存放数据
+log 用于存放日志
+src/data_collection
+src/data_processing
+src/ai_report
+src/email_sender
+2.生成config文件，生成.env文件
