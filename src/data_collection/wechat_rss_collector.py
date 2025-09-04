@@ -163,9 +163,12 @@ class RSSCollector:
             return None
     
     def _parse_publish_time(self, entry: Any) -> str:
-        """解析发布时间"""
-        # 尝试多个时间字段
-        time_fields = ['published_parsed', 'updated_parsed']
+        """解析发布时间 - 优先使用pubDate（发布日期），按发布者当地时间解析"""
+        # 按优先级尝试多个时间字段
+        # published_parsed 对应 RSS 的 pubDate 字段
+        # updated_parsed 对应更新时间
+        # created_parsed 对应创建时间
+        time_fields = ['published_parsed', 'updated_parsed', 'created_parsed']
         
         for field in time_fields:
             if hasattr(entry, field):
@@ -177,7 +180,29 @@ class RSSCollector:
                     except (ValueError, TypeError):
                         continue
         
+        # 尝试原始字符串字段
+        string_time_fields = ['published', 'updated', 'created']
+        for field in string_time_fields:
+            if hasattr(entry, field):
+                time_str = getattr(entry, field)
+                if time_str:
+                    try:
+                        # 解析RSS日期格式，但不进行时区转换
+                        # 假设RSS中的时间是发布者当地时间（通常是北京时间）
+                        import email.utils
+                        time_tuple = email.utils.parsedate(time_str.strip())
+                        if time_tuple:
+                            # 直接使用解析的时间，不假设任何时区
+                            dt = datetime(*time_tuple[:6])
+                            # 为了保持一致性，将其标记为UTC，但实际上这是当地时间
+                            dt_with_tz = dt.replace(tzinfo=timezone.utc)
+                            return dt_with_tz.isoformat()
+                    except (ValueError, TypeError) as e:
+                        self.logger.debug(f"解析时间字段 {field} 失败: {e}")
+                        continue
+        
         # 如果无法解析时间，返回当前时间
+        self.logger.warning(f"无法解析条目发布时间，使用当前时间: {entry.title if hasattr(entry, 'title') else 'Unknown'}")
         return datetime.now(timezone.utc).isoformat()
     
     def _extract_content(self, entry: Any) -> str:
@@ -198,8 +223,37 @@ class RSSCollector:
         
         return content
     
+    def _clean_csv_content(self, text: str) -> str:
+        """清理CSV内容，确保不会破坏CSV格式"""
+        if not text:
+            return ""
+        
+        text = str(text)
+        
+        # 移除或替换可能破坏CSV格式的字符
+        # 1. 替换换行符为空格
+        text = text.replace('\n', ' ').replace('\r', ' ')
+        
+        # 2. 替换制表符为空格
+        text = text.replace('\t', ' ')
+        
+        # 3. 处理多个连续空格
+        text = re.sub(r'\s+', ' ', text)
+        
+        # 4. 移除首尾空格
+        text = text.strip()
+        
+        # 5. 处理引号（双引号在CSV中有特殊意义）
+        text = text.replace('"', "'")
+        
+        # 6. 限制长度以避免过长的字段
+        if len(text) > 5000:  # 限制单个字段最大长度
+            text = text[:5000] + "..."
+        
+        return text
+
     def save_to_csv(self, articles: List[Dict[str, Any]], filename: str = None) -> str:
-        """保存数据到CSV文件"""
+        """保存数据到CSV文件，确保每个新闻条目占一行"""
         if not filename:
             filename = "wechat_rss_collector.csv"
         
@@ -217,21 +271,54 @@ class RSSCollector:
             self.logger.warning("没有数据可保存")
             return filepath
         
+        # 清理文章数据，确保CSV格式正确
+        cleaned_articles = []
+        for article in articles:
+            cleaned_article = {}
+            for key, value in article.items():
+                cleaned_article[key] = self._clean_csv_content(value)
+            cleaned_articles.append(cleaned_article)
+        
         # 定义CSV字段
         fieldnames = ['title', 'date', 'content', 'link', 'source', 'source_category', 'collected_at']
         
         try:
+            # 使用更严格的CSV写入参数
             with open(filepath, 'w', newline='', encoding='utf-8') as csvfile:
-                writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+                writer = csv.DictWriter(
+                    csvfile, 
+                    fieldnames=fieldnames,
+                    quoting=csv.QUOTE_ALL,  # 对所有字段加引号
+                    escapechar='\\'  # 设置转义字符
+                )
                 writer.writeheader()
-                writer.writerows(articles)
+                writer.writerows(cleaned_articles)
             
-            self.logger.info(f"数据已保存到CSV文件: {filepath}")
+            self.logger.info(f"数据已保存到CSV文件: {filepath}，共 {len(cleaned_articles)} 条记录")
+            
+            # 验证保存的文件
+            self._verify_csv_file(filepath, len(cleaned_articles))
+            
             return filepath
             
         except Exception as e:
             self.logger.error(f"保存CSV文件时出错: {e}")
             raise
+
+    def _verify_csv_file(self, filepath: str, expected_rows: int) -> None:
+        """验证CSV文件格式是否正确"""
+        try:
+            import pandas as pd
+            df = pd.read_csv(filepath)
+            actual_rows = len(df)
+            
+            if actual_rows == expected_rows:
+                self.logger.info(f"CSV文件验证成功：期望 {expected_rows} 行，实际 {actual_rows} 行")
+            else:
+                self.logger.warning(f"CSV文件可能有格式问题：期望 {expected_rows} 行，实际 {actual_rows} 行")
+                
+        except Exception as e:
+            self.logger.error(f"验证CSV文件时出错: {e}")
 
 
 if __name__ == "__main__":
