@@ -170,12 +170,30 @@
     "cache_ttl": 3600
   },
   "ai_report": {
-    "model": "deepseek-chat",
-    "max_tokens": 4000,
-    "temperature": 0.7,
-    "report_format": "markdown",
-    "include_charts": true,
-    "api_base": "https://api.deepseek.com/v1"
+    "enabled": true,
+    "deepseek": {
+      "api_key": "sk-your-deepseek-api-key-here",
+      "api_url": "https://api.deepseek.com/v1/chat/completions",
+      "model": "deepseek-chat",
+      "max_tokens": 4000,
+      "temperature": 0.3,
+      "chunk_size": 8000,
+      "max_retries": 3,
+      "timeout": 60
+    },
+    "analysis": {
+      "categories": [
+        "主流大模型最新消息",
+        "大模型公司最新消息", 
+        "大模型领军人物消息",
+        "显卡算力相关消息"
+      ],
+      "output_format": "json",
+      "include_summary": true,
+      "max_items_per_category": 10
+    },
+    "prompt_file": "./src/ai_report/analysis_prompt.md",
+    "output_dir": "./reports"
   },
   "email_sender": {
     "smtp_port": 587,

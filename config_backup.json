@@ -1,0 +1,237 @@
+{
+  "project": {
+    "name": "大模型信息获取系统",
+    "version": "3.0.0",
+    "description": "AI模型信息收集和报告生成系统"
+  },
+  "data_collection": {
+    "batch_size": 100,
+    "timeout": 30,
+    "retry_attempts": 3,
+    "data_sources": [
+      "wechat_rss",
+      "general_rss",
+      "x_api",
+      "weibo_api",
+      "web_scraping"
+    ],
+    "wechat_rss": {
+      "enabled": true,
+      "rss_sources_file": "./config/wechat_rss_sources.json",
+      "update_interval": 3600,
+      "max_items_per_source": 50
+    },
+    "general_rss": {
+      "enabled": true,
+      "rss_sources_file": "./config/general_rss_sources.json",
+      "update_interval": 3600,
+      "max_items_per_source": 30
+    },
+    "x_api": {
+      "enabled": true,
+      "max_results_per_query": 10,
+      "update_interval": 3600,
+      "search_keywords": [
+        "ChatGPT"
+      ],
+      "note": "免费API有严格限制，建议一次只搜索一个关键词"
+    },
+    "web_scraper": {
+      "enabled": true,
+      "timeout": 15,
+      "delay_range": [1, 3],
+      "max_retries": 3,
+      "fetch_full_content": true,
+      "max_content_length": 3000,
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+      },
+      "target_sites": [
+        {
+          "name": "CSDN AI频道",
+          "base_url": "https://blog.csdn.net",
+          "enabled": true,
+          "pages": [
+            {
+              "url": "/nav/ai",
+              "type": "article_list"
+            }
+          ],
+          "selectors": {
+            "article_item": ".article-item",
+            "title": "a[href*='article/details']",
+            "link": "a[href*='article/details']",
+            "summary": ".article-desc, .desc",
+            "date": ".article-date, .date",
+            "content": "#content_views, .htmledit_views, .markdown_views, article"
+          }
+        },
+        {
+          "name": "量子位",
+          "base_url": "https://www.qbitai.com",
+          "enabled": true,
+          "pages": [
+            {
+              "url": "/",
+              "type": "article_list"
+            }
+          ],
+          "selectors": {
+            "article_item": ".text_box, .yaowen",
+            "title": "h4 a, h3 a",
+            "link": "h4 a, h3 a",
+            "summary": ".excerpt, .summary, .desc",
+            "date": ".time, .date, .publish-time",
+            "content": ".article-content, .post-content, .content, article p"
+          }
+        },
+        {
+          "name": "智东西",
+          "base_url": "https://www.zhidx.com",
+          "enabled": true,
+          "pages": [
+            {
+              "url": "/",
+              "type": "article_list"
+            }
+          ],
+          "selectors": {
+            "article_item": ".top-img-title-list li, .info-right-item",
+            "title": "a",
+            "link": "a",
+            "summary": ".excerpt, .summary, .desc",
+            "date": ".time, .date, .publish-time",
+            "content": ".post_content, .entry-content, .article-content, article p"
+          }
+        },
+        {
+          "name": "TechCrunch AI",
+          "base_url": "https://techcrunch.com",
+          "enabled": true,
+          "pages": [
+            {
+              "url": "/category/artificial-intelligence/",
+              "type": "article_list"
+            }
+          ],
+          "selectors": {
+            "article_item": ".loop-card__content",
+            "title": "h3.loop-card__title a",
+            "link": "h3.loop-card__title a",
+            "summary": ".loop-card__excerpt, .excerpt",
+            "date": ".loop-card__date, .date",
+            "content": ".entry-content, .article-content, [class*='post-content'] p"
+          }
+        },
+        {
+          "name": "The Verge AI",
+          "base_url": "https://www.theverge.com",
+          "enabled": true,
+          "pages": [
+            {
+              "url": "/ai-artificial-intelligence",
+              "type": "article_list"
+            }
+          ],
+          "selectors": {
+            "article_item": ".wn1wvof, .wn1wvoe, ._1joemdy1",
+            "title": "a",
+            "link": "a",
+            "summary": ".excerpt, .summary",
+            "date": ".date, .time",
+            "content": ".duet--article--article-body-component, .c-entry-content, [class*='article-body'] p"
+          }
+        },
+        {
+          "name": "IT之家AI",
+          "base_url": "https://www.ithome.com",
+          "enabled": false,
+          "pages": [
+            {
+              "url": "/tag/ai/",
+              "type": "article_list"
+            }
+          ],
+          "selectors": {
+            "article_item": ".item, .news-item, .article-item",
+            "title": "h3 a, h2 a, .title a",
+            "link": "h3 a, h2 a, .title a",
+            "summary": ".summary, .desc, .excerpt",
+            "date": ".time, .date"
+          }
+        }
+      ]
+    }
+  },
+  "data_processing": {
+    "chunk_size": 1000,
+    "parallel_workers": 4,
+    "cache_enabled": true,
+    "cache_ttl": 3600
+  },
+  "ai_report": {
+    "enabled": true,
+    "deepseek": {
+      "api_key": "sk-your-deepseek-api-key-here",
+      "api_url": "https://api.deepseek.com/v1/chat/completions",
+      "model": "deepseek-chat",
+      "max_tokens": 4000,
+      "temperature": 0.3,
+      "chunk_size": 8000,
+      "max_retries": 3,
+      "timeout": 60
+    },
+    "analysis": {
+      "categories": [
+        "主流大模型最新消息",
+        "大模型公司最新消息", 
+        "大模型领军人物消息",
+        "显卡算力相关消息"
+      ],
+      "output_format": "json",
+      "include_summary": true,
+      "max_items_per_category": 10
+    },
+    "prompt_file": "./src/ai_report/analysis_prompt.md",
+    "output_dir": "./reports"
+  },
+  "email_sender": {
+    "smtp_port": 587,
+    "use_tls": true,
+    "batch_size": 50,
+    "retry_attempts": 2
+  },
+      "model": "deepseek-chat",
+      "max_tokens": 4000,
+      "temperature": 0.3,
+      "chunk_size": 8000,
+      "max_retries": 3,
+      "timeout": 60
+    },
+    "analysis": {
+      "categories": [
+        "主流大模型最新消息",
+        "大模型公司最新消息", 
+        "大模型领军人物消息",
+        "显卡算力相关消息"
+      ],
+      "output_format": "json",
+      "include_summary": true,
+      "max_items_per_category": 10
+    },
+    "prompt_file": "./src/ai_report/analysis_prompt.md",
+    "output_dir": "./reports"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "max_file_size": "10MB",
+    "backup_count": 5
+  },
+  "paths": {
+    "data_dir": "./data",
+    "log_dir": "./log",
+    "output_dir": "./output",
+    "temp_dir": "./temp"
+  }
+}
