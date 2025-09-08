@@ -244,6 +244,7 @@ class HTMLReportGenerator:
             summary = point.get('summary', '暂无摘要')
             impact_level = point.get('impact_level', 'medium')
             related_entities = point.get('related_entities', [])
+            link = point.get('link', '')  # 获取链接信息
             
             # 影响级别显示
             impact_icons = {
@@ -259,11 +260,17 @@ class HTMLReportGenerator:
                 entities_tags = [f'<span class="entity-tag">{entity}</span>' for entity in related_entities[:5]]
                 entities_html = f'<div class="related-entities">相关实体: {" ".join(entities_tags)}</div>'
             
+            # 标题处理：如果有链接就添加链接，否则只显示标题
+            if link and link.strip() and link != '':
+                title_html = f'<a href="{link}" target="_blank" rel="noopener noreferrer">{title}</a>'
+            else:
+                title_html = title
+            
             html_items.append(f"""
                 <div class="news-item key-point-item">
                     <div class="news-header">
                         <h3 class="news-title">
-                            {title}
+                            {title_html}
                         </h3>
                         <div class="news-meta">
                             <span class="impact-level impact-{impact_level}">{impact_display}</span>
@@ -607,6 +614,17 @@ class HTMLReportGenerator:
         .news-title a:hover {
             color: #3498db;
             text-decoration: underline;
+        }
+        
+        /* 为key-point-item中的标题链接添加特殊样式 */
+        .key-point-item .news-title a {
+            color: #c0392b;
+            font-weight: 700;
+        }
+        
+        .key-point-item .news-title a:hover {
+            color: #e74c3c;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
         }
         
         .news-meta {

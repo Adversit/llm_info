@@ -208,6 +208,7 @@ class AIReportGenerator:
             content_text += f"新闻 {i}:\n"
             content_text += f"标题: {news['title']}\n"
             content_text += f"内容: {news['content']}\n"
+            content_text += f"链接: {news.get('link', '')}\n"
             content_text += f"来源: {news.get('source_category', news.get('source', '未知'))}\n"
             content_text += f"发布时间: {news['date']}\n"
             content_text += "-" * 50 + "\n\n"

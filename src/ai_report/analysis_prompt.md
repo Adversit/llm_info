@@ -62,7 +62,8 @@
           "title": "新闻标题",
           "summary": "关键信息摘要（50-100字）",
           "impact_level": "high/medium/low",
-          "related_entities": ["相关实体1", "相关实体2"]
+          "related_entities": ["相关实体1", "相关实体2"],
+          "link": "原文链接"
         }
       ]
     },
@@ -74,7 +75,8 @@
           "title": "新闻标题",
           "summary": "关键信息摘要（50-100字）",
           "impact_level": "high/medium/low",
-          "related_entities": ["相关实体1", "相关实体2"]
+          "related_entities": ["相关实体1", "相关实体2"],
+          "link": "原文链接"
         }
       ]
     },
@@ -86,7 +88,8 @@
           "title": "新闻标题",
           "summary": "关键信息摘要（50-100字）",
           "impact_level": "high/medium/low",
-          "related_entities": ["相关实体1", "相关实体2"]
+          "related_entities": ["相关实体1", "相关实体2"],
+          "link": "原文链接"
         }
       ]
     },
@@ -98,7 +101,8 @@
           "title": "新闻标题",
           "summary": "关键信息摘要（50-100字）",
           "impact_level": "high/medium/low",
-          "related_entities": ["相关实体1", "相关实体2"]
+          "related_entities": ["相关实体1", "相关实体2"],
+          "link": "原文链接"
         }
       ]
     }
